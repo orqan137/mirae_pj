@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Pension Advisor</title>
+  <desc id="desc">A document with a check mark representing verified evidence.</desc>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="#16354b"/>
+  <path d="M30 23h24l12 12v35H30z" fill="#f4f7f8"/>
+  <path d="M54 23v12h12" fill="#bdd2df"/>
+  <path d="M38 41h15M38 49h20M38 57h11" fill="none" stroke="#547489" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="65" cy="67" r="17" fill="#65dcc3"/>
+  <path d="m57 67 5 5 11-12" fill="none" stroke="#16354b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

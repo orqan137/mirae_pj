@@ -1,4 +1,21 @@
-# 연금 어드바이저
+<p align="center">
+  <img src="docs/assets/pension-advisor-mark.svg" width="96" height="96" alt="문서의 근거를 확인하는 연금 어드바이저 로고">
+</p>
+
+<h1 align="center">연금 어드바이저</h1>
+
+<p align="center">
+  근거를 찾고, 계산하고, 인용을 검증하는 연금 Q&A 에이전트<br>
+  <strong>Python 3.12 · FastAPI · HyperCLOVA X</strong>
+</p>
+
+<p align="center">
+  <a href="#빠른-시작">빠른 시작</a> ·
+  <a href="#동작-원리">동작 원리</a> ·
+  <a href="#요청과-응답">API</a> ·
+  <a href="TECHNICAL_PROPOSAL.md">기술제안서</a> ·
+  <a href="docs/paper/README.md">참고 연구</a>
+</p>
 
 연금 제도·세금·상품에 관한 질문에 답하는 에이전트입니다.
 제공된 문서에서 필요한 내용을 찾고 세액공제 계산과 상품 비교는 별도 모듈로 처리하는 방식입니다.
@@ -7,6 +24,25 @@
 이 저장소에는 코드와 설정 예시만 포함합니다. API 키·인증 헤더·토큰은 로컬 `.env`에
 설정합니다. 주최 측 원본, 검색 코퍼스, 상품 색인, 실제 질의·응답 캐시와 내부 작업 문서는
 재배포하지 않습니다. 전체 검색·평가를 실행하려면 사용 권한이 있는 자료를 별도로 준비해야 합니다.
+
+## 빠른 시작
+
+Linux x86_64 또는 같은 환경의 WSL에서 Python 3.12와 `venv`를 준비합니다.
+다음 검증은 API 키나 별도 코퍼스 없이 실행할 수 있습니다. 실제 모델에 요청하지 않으며,
+저장소·의존성 계약과 설정 테스트 33개를 확인합니다.
+
+```bash
+git clone https://github.com/orqan137/mirae_pj.git
+cd mirae_pj
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements-dev.lock
+.venv/bin/python -m pip check
+.venv/bin/python scripts/verify_runtime_environment.py --profile development
+.venv/bin/python -m pytest tests/test_config.py
+```
+
+실제 질의 응답 서버는 [실행](#실행), 원본 자료가 필요한 검증은 [테스트](#테스트)를 참고하세요.
+잠금 파일은 Linux x86_64 / CPython 3.12의 바이너리 패키지를 대상으로 합니다.
 
 ## 제출물
 
